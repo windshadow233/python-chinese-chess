@@ -2034,7 +2034,7 @@ class Board(BaseBoard):
                 from_square = get_double_piece_square(self, piece_type, color, piece_notation[1], rank)
             else:
                 from_square = get_multiply_pawn_square(self, color, piece_notation[0], pawn_column=pawn_col)
-        elif piece_notation[0] in ['中', '二', '三', '四', '五']:
+        elif piece_notation[0] in ['中', '二', '三', '四', '五'] or piece_notation in ('一兵', '一卒'):
             pawn_col = None
             if piece_notation[1] in ['兵', '卒']:
                 color = piece_notation[1] == '兵'
@@ -2340,7 +2340,7 @@ def get_multiply_pawn_square(board: Board, color, rank_notation, pawn_column=Non
             raise ValueError("旧记法:记号存在歧义(未指明兵(卒)所在列) 或 新记法:记号中兵(卒)的数量超出实际兵(卒)的数量")
     if multi_pawns_col_number == 1 and pawn_column is not None:
         raise ValueError("记号不规范(无需指明列号)")
-    if rank_notation == '前':
+    if rank_notation in ('前', '一'):
         if pawn_column is not None:
             i = pawn_column
         else:
